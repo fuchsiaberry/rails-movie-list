@@ -1,8 +1,29 @@
-<h2><%= @list.name %> - id:<%= @list.id %> </h2>
+<h2><%= @list.name %> </h2>
+
+<% @list.bookmarks.each do |bookmark| %>
+  <div class="card" style="width: 18rem;">
+    <img src=<%=bookmark.movie.poster_url%> class="card-img-top" alt="movie poster">
+    <div class="card-body">
+      <h5 class="card-title"><%= bookmark.movie.title %></h5>
+      <h6 class="card-title">Director: <%= bookmark.movie.director %></h6>
+      <h6 class="card-title">Rating: <%= "⭐️" *  (bookmark.movie.rating.to_i / 2) %></h6>
+      <p class="card-text"><%= bookmark.movie.overview %></p>
+    </div>
+    <div>
+      <button >
+        <%= link_to "Delete Bookmark",
+          list_bookmark_path(@list, bookmark),
+          data: {turbo_method: :delete, turbo_confirm: "Are you sure?"},
+          class: "text-decoration-none text-reset"
+        %>
+      </button>
+    </div>
+  </div>
+<% end %>
 
 <p>
   <button>
-    <%= link_to "Add a movie", new_list_bookmark_path(@list) %>
+    <%= link_to "Add a movie", new_list_bookmark_path(@list), class: "text-decoration-none text-reset" %>
   </button>
   <button>
     <%= link_to "Home", lists_path, class: "text-decoration-none text-reset" %>

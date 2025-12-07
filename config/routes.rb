@@ -10,7 +10,7 @@ Rails.application.routes.draw do
   get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
 
   resources :lists, only: [ :index, :new, :create, :show, :destroy ] do
-    resources :bookmarks, only: [ :new, :create ]
+    resources :bookmarks, only: [ :new, :create, :destroy ]
   end
 
   # Defines the root path route ("/")
